@@ -1,4 +1,4 @@
-# DATAGON (Digital Architecture for Tactics Algorithms Games Optimization Notation)
+# Chesstia 
 A clean, technical identity that communicates chess, competition and engine-powered analysis.
 
 # Features
@@ -11,10 +11,12 @@ User Profiles — Create your own profile and customize your identity.
 
 Game Analysis — Explore positions and evaluate your games.
 
+Clean Interface - Analyze every move with clarity
+
 
 # Our Mission
 
-Make chess accessible to everyone. DATAGON focuses on simplicity, performance, and the enjoyment of the game without unnecessary complexity.
+Make chess accessible to everyone. Chesstia focuses on simplicity, performance, and the enjoyment of the game without unnecessary complexity.
 
 # Technology
 
@@ -25,4 +27,4 @@ Modern web technologies
 Chess notation and position analysis
 
 # Thanks
-Thank you for downloading the project!
+Thank you for downloading the project! (The project was renamed to Chesstia)
