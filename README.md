@@ -1,4 +1,5 @@
 # Chesstia 
+<img width="1344" height="756" alt="chesstialogo" src="https://github.com/user-attachments/assets/7a57df0e-e7d7-413a-86ad-0fe21c108dcc" />
 A clean, technical identity that communicates chess, competition and engine-powered analysis.
 
 # Features
