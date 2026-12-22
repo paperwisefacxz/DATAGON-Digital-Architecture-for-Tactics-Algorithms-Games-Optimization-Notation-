@@ -7280,7 +7280,7 @@
   });
 
   // src/App.tsx
-  var import_react4 = __toESM(require_react(), 1);
+  var import_react8 = __toESM(require_react(), 1);
   var import_client = __toESM(require_client(), 1);
 
   // node_modules/chess.js/dist/esm/chess.js
@@ -7312,11 +7312,11 @@
     before;
     after;
     constructor(chess, internal) {
-      const { color, piece, from, to, flags, captured, promotion } = internal;
+      const { color, piece: piece3, from, to, flags, captured, promotion } = internal;
       const fromAlgebraic = algebraic(from);
       const toAlgebraic = algebraic(to);
       this.color = color;
-      this.piece = piece;
+      this.piece = piece3;
       this.from = fromAlgebraic;
       this.to = toAlgebraic;
       this.san = chess["_moveToSan"](internal, chess["_moves"]({ legal: true }));
@@ -8071,7 +8071,7 @@
   function getDisambiguator(move, moves) {
     const from = move.from;
     const to = move.to;
-    const piece = move.piece;
+    const piece3 = move.piece;
     let ambiguities = 0;
     let sameRank = 0;
     let sameFile = 0;
@@ -8079,7 +8079,7 @@
       const ambigFrom = moves[i].from;
       const ambigTo = moves[i].to;
       const ambigPiece = moves[i].piece;
-      if (piece === ambigPiece && from !== ambigFrom && to === ambigTo) {
+      if (piece3 === ambigPiece && from !== ambigFrom && to === ambigTo) {
         ambiguities++;
         if (rank(from) === rank(ambigFrom)) {
           sameRank++;
@@ -8100,16 +8100,16 @@
     }
     return "";
   }
-  function addMove(moves, color, from, to, piece, captured = void 0, flags = BITS.NORMAL) {
+  function addMove(moves, color, from, to, piece3, captured = void 0, flags = BITS.NORMAL) {
     const r = rank(to);
-    if (piece === PAWN && (r === RANK_1 || r === RANK_8)) {
+    if (piece3 === PAWN && (r === RANK_1 || r === RANK_8)) {
       for (let i = 0; i < PROMOTIONS.length; i++) {
         const promotion = PROMOTIONS[i];
         moves.push({
           color,
           from,
           to,
-          piece,
+          piece: piece3,
           captured,
           promotion,
           flags: flags | BITS.PROMOTION
@@ -8120,7 +8120,7 @@
         color,
         from,
         to,
-        piece,
+        piece: piece3,
         captured,
         flags
       });
@@ -8195,14 +8195,14 @@
       let square = 0;
       this.clear({ preserveHeaders });
       for (let i = 0; i < position.length; i++) {
-        const piece = position.charAt(i);
-        if (piece === "/") {
+        const piece3 = position.charAt(i);
+        if (piece3 === "/") {
           square += 8;
-        } else if (isDigit(piece)) {
-          square += parseInt(piece, 10);
+        } else if (isDigit(piece3)) {
+          square += parseInt(piece3, 10);
         } else {
-          const color = piece < "a" ? WHITE : BLACK;
-          this._put({ type: piece.toLowerCase(), color }, algebraic(square));
+          const color = piece3 < "a" ? WHITE : BLACK;
+          this._put({ type: piece3.toLowerCase(), color }, algebraic(square));
           square++;
         }
       }
@@ -8234,8 +8234,8 @@
             fen += empty;
             empty = 0;
           }
-          const { color, type: piece } = this._board[i];
-          fen += color === WHITE ? piece.toUpperCase() : piece.toLowerCase();
+          const { color, type: piece3 } = this._board[i];
+          fen += color === WHITE ? piece3.toUpperCase() : piece3.toLowerCase();
         } else {
           empty++;
         }
@@ -8354,15 +8354,15 @@
       return true;
     }
     remove(square) {
-      const piece = this.get(square);
+      const piece3 = this.get(square);
       delete this._board[Ox88[square]];
-      if (piece && piece.type === KING) {
-        this._kings[piece.color] = EMPTY;
+      if (piece3 && piece3.type === KING) {
+        this._kings[piece3.color] = EMPTY;
       }
       this._updateCastlingRights();
       this._updateEnPassantSquare();
       this._updateSetup(this.fen());
-      return piece;
+      return piece3;
     }
     _updateCastlingRights() {
       const whiteKingInPlace = this._board[Ox88.e1]?.type === KING && this._board[Ox88.e1]?.color === WHITE;
@@ -8406,15 +8406,15 @@
         if (this._board[i] === void 0 || this._board[i].color !== color) {
           continue;
         }
-        const piece = this._board[i];
+        const piece3 = this._board[i];
         const difference = i - square;
         if (difference === 0) {
           continue;
         }
         const index = difference + 119;
-        if (ATTACKS[index] & PIECE_MASKS[piece.type]) {
-          if (piece.type === PAWN) {
-            if (difference > 0 && piece.color === WHITE || difference <= 0 && piece.color === BLACK) {
+        if (ATTACKS[index] & PIECE_MASKS[piece3.type]) {
+          if (piece3.type === PAWN) {
+            if (difference > 0 && piece3.color === WHITE || difference <= 0 && piece3.color === BLACK) {
               if (!verbose) {
                 return true;
               } else {
@@ -8423,7 +8423,7 @@
             }
             continue;
           }
-          if (piece.type === "n" || piece.type === "k") {
+          if (piece3.type === "n" || piece3.type === "k") {
             if (!verbose) {
               return true;
             } else {
@@ -8501,10 +8501,10 @@
           i += 7;
           continue;
         }
-        const piece = this._board[i];
-        if (piece) {
-          pieces[piece.type] = piece.type in pieces ? pieces[piece.type] + 1 : 1;
-          if (piece.type === BISHOP) {
+        const piece3 = this._board[i];
+        if (piece3) {
+          pieces[piece3.type] = piece3.type in pieces ? pieces[piece3.type] + 1 : 1;
+          if (piece3.type === BISHOP) {
             bishops.push(squareColor);
           }
           numPieces++;
@@ -8541,17 +8541,17 @@
     isGameOver() {
       return this.isCheckmate() || this.isStalemate() || this.isDraw();
     }
-    moves({ verbose = false, square = void 0, piece = void 0 } = {}) {
-      const moves = this._moves({ square, piece });
+    moves({ verbose = false, square = void 0, piece: piece3 = void 0 } = {}) {
+      const moves = this._moves({ square, piece: piece3 });
       if (verbose) {
         return moves.map((move) => new Move(this, move));
       } else {
         return moves.map((move) => this._moveToSan(move, moves));
       }
     }
-    _moves({ legal = true, piece = void 0, square = void 0 } = {}) {
+    _moves({ legal = true, piece: piece3 = void 0, square = void 0 } = {}) {
       const forSquare = square ? square.toLowerCase() : void 0;
-      const forPiece = piece?.toLowerCase();
+      const forPiece = piece3?.toLowerCase();
       const moves = [];
       const us = this._turn;
       const them = swapColor(us);
@@ -9098,7 +9098,7 @@
       if (strict) {
         return null;
       }
-      let piece = void 0;
+      let piece3 = void 0;
       let matches = void 0;
       let from = void 0;
       let to = void 0;
@@ -9106,7 +9106,7 @@
       let overlyDisambiguated = false;
       matches = cleanMove.match(/([pnbrqkPNBRQK])?([a-h][1-8])x?-?([a-h][1-8])([qrbnQRBN])?/);
       if (matches) {
-        piece = matches[1];
+        piece3 = matches[1];
         from = matches[2];
         to = matches[3];
         promotion = matches[4];
@@ -9116,7 +9116,7 @@
       } else {
         matches = cleanMove.match(/([pnbrqkPNBRQK])?([a-h]?[1-8]?)x?-?([a-h][1-8])([qrbnQRBN])?/);
         if (matches) {
-          piece = matches[1];
+          piece3 = matches[1];
           from = matches[2];
           to = matches[3];
           promotion = matches[4];
@@ -9128,7 +9128,7 @@
       pieceType = inferPieceType(cleanMove);
       moves = this._moves({
         legal: true,
-        piece: piece ? piece : pieceType
+        piece: piece3 ? piece3 : pieceType
       });
       if (!to) {
         return null;
@@ -9138,11 +9138,11 @@
           if (cleanMove === strippedSan(this._moveToSan(moves[i], moves)).replace("x", "")) {
             return moves[i];
           }
-        } else if ((!piece || piece.toLowerCase() == moves[i].piece) && Ox88[from] == moves[i].from && Ox88[to] == moves[i].to && (!promotion || promotion.toLowerCase() == moves[i].promotion)) {
+        } else if ((!piece3 || piece3.toLowerCase() == moves[i].piece) && Ox88[from] == moves[i].from && Ox88[to] == moves[i].to && (!promotion || promotion.toLowerCase() == moves[i].promotion)) {
           return moves[i];
         } else if (overlyDisambiguated) {
           const square = algebraic(moves[i].from);
-          if ((!piece || piece.toLowerCase() == moves[i].piece) && Ox88[to] == moves[i].to && (from == square[0] || from == square[1]) && (!promotion || promotion.toLowerCase() == moves[i].promotion)) {
+          if ((!piece3 || piece3.toLowerCase() == moves[i].piece) && Ox88[to] == moves[i].to && (from == square[0] || from == square[1]) && (!promotion || promotion.toLowerCase() == moves[i].promotion)) {
             return moves[i];
           }
         }
@@ -9156,9 +9156,9 @@
           s += " " + "87654321"[rank(i)] + " |";
         }
         if (this._board[i]) {
-          const piece = this._board[i].type;
+          const piece3 = this._board[i].type;
           const color = this._board[i].color;
-          const symbol = color === WHITE ? piece.toUpperCase() : piece.toLowerCase();
+          const symbol = color === WHITE ? piece3.toUpperCase() : piece3.toLowerCase();
           s += " " + symbol + " ";
         } else {
           s += " . ";
@@ -9682,11 +9682,11 @@
   function expandFenEmptySquares(fen) {
     return fen.replace(/8/g, "11111111").replace(/7/g, "1111111").replace(/6/g, "111111").replace(/5/g, "11111").replace(/4/g, "1111").replace(/3/g, "111").replace(/2/g, "11");
   }
-  function fenToPieceCode(piece) {
-    if (piece.toLowerCase() === piece) {
-      return "b" + piece.toUpperCase();
+  function fenToPieceCode(piece3) {
+    if (piece3.toLowerCase() === piece3) {
+      return "b" + piece3.toUpperCase();
     }
-    return "w" + piece.toUpperCase();
+    return "w" + piece3.toUpperCase();
   }
   var useArrows = (customArrows, areArrowsAllowed = true, onArrowsChange, customArrowColor) => {
     const [customArrowsSet, setCustomArrows] = (0, import_react.useState)([]);
@@ -9754,8 +9754,8 @@
   }, onPieceDragBegin = () => {
   }, onPieceDragEnd = () => {
   }, onPieceDrop = () => true, onPieceDropOffBoard = () => {
-  }, onPromotionCheck = (sourceSquare, targetSquare, piece) => {
-    return (piece === "wP" && sourceSquare[1] === "7" && targetSquare[1] === "8" || piece === "bP" && sourceSquare[1] === "2" && targetSquare[1] === "1") && Math.abs(sourceSquare.charCodeAt(0) - targetSquare.charCodeAt(0)) <= 1;
+  }, onPromotionCheck = (sourceSquare, targetSquare, piece3) => {
+    return (piece3 === "wP" && sourceSquare[1] === "7" && targetSquare[1] === "8" || piece3 === "bP" && sourceSquare[1] === "2" && targetSquare[1] === "1") && Math.abs(sourceSquare.charCodeAt(0) - targetSquare.charCodeAt(0)) <= 1;
   }, onPromotionPieceSelect = () => true, onSparePieceDrop = () => true, onSquareClick = () => {
   }, onSquareRightClick = () => {
   }, position = "start", promotionDialogVariant = "default", promotionToSquare = null, showBoardNotation = true, showPromotionDialog = false, snapToCursor = true }, ref) => {
@@ -9829,14 +9829,14 @@
       };
     }, [position]);
     const { arrows, newArrow, clearArrows, drawNewArrow, onArrowDrawEnd } = useArrows(customArrows, areArrowsAllowed, onArrowsChange, customArrowColor);
-    function handleSetPosition(sourceSq, targetSq, piece, wasManualDropOverride) {
+    function handleSetPosition(sourceSq, targetSq, piece3, wasManualDropOverride) {
       if (sourceSq === targetSq) {
         return;
       }
       clearArrows();
-      if (arePremovesAllowed && isWaitingForAnimation || arePremovesAllowed && (lastPieceColour === piece[0] || premovesRef.current.filter((p) => p.piece[0] === piece[0]).length > 0)) {
+      if (arePremovesAllowed && isWaitingForAnimation || arePremovesAllowed && (lastPieceColour === piece3[0] || premovesRef.current.filter((p) => p.piece[0] === piece3[0]).length > 0)) {
         const oldPremoves = [...premovesRef.current];
-        oldPremoves.push({ sourceSq, targetSq, piece });
+        oldPremoves.push({ sourceSq, targetSq, piece: piece3 });
         premovesRef.current = oldPremoves;
         setPremoves([...oldPremoves]);
         clearPromotion();
@@ -9846,16 +9846,16 @@
         return;
       const newOnDropPosition = Object.assign({}, currentPosition);
       setWasManualDrop(!!wasManualDropOverride);
-      setLastPieceColour(piece[0]);
+      setLastPieceColour(piece3[0]);
       if (onPieceDrop.length) {
-        const isValidMove = onPieceDrop(sourceSq, targetSq, piece);
+        const isValidMove = onPieceDrop(sourceSq, targetSq, piece3);
         if (!isValidMove) {
           clearPremoves();
           setWasManualDrop(false);
         }
       } else {
         delete newOnDropPosition[sourceSq];
-        newOnDropPosition[targetSq] = piece;
+        newOnDropPosition[targetSq] = piece3;
         setCurrentPosition(newOnDropPosition);
       }
       clearPromotion();
@@ -9885,12 +9885,12 @@
         }
       }
     }
-    function handleSparePieceDrop(piece, targetSq) {
-      const isValidDrop = onSparePieceDrop(piece, targetSq);
+    function handleSparePieceDrop(piece3, targetSq) {
+      const isValidDrop = onSparePieceDrop(piece3, targetSq);
       if (!isValidDrop)
         return;
       const newOnDropPosition = Object.assign({}, currentPosition);
-      newOnDropPosition[targetSq] = piece;
+      newOnDropPosition[targetSq] = piece3;
       setCurrentPosition(newOnDropPosition);
       getPositionObject(newOnDropPosition);
     }
@@ -13161,35 +13161,35 @@
   var HTML5Backend = function createBackend(manager, context, options) {
     return new HTML5BackendImpl(manager, context, options);
   };
-  function Piece({ isPremovedPiece = false, piece, square, squares }) {
+  function Piece({ isPremovedPiece = false, piece: piece3, square, squares }) {
     const { animationDuration, arePiecesDraggable, boardWidth, boardOrientation, chessPieces, currentPosition, deletePieceFromSquare, dropOffBoardAction, id, isDraggablePiece, isWaitingForAnimation, onPieceClick, onPieceDragBegin, onPieceDragEnd, onPieceDropOffBoard, onPromotionCheck, positionDifferences } = useChessboard();
     const [pieceStyle, setPieceStyle] = (0, import_react.useState)({
       opacity: 1,
       zIndex: 5,
       touchAction: "none",
-      cursor: arePiecesDraggable && isDraggablePiece({ piece, sourceSquare: square }) ? "-webkit-grab" : "default"
+      cursor: arePiecesDraggable && isDraggablePiece({ piece: piece3, sourceSquare: square }) ? "-webkit-grab" : "default"
     });
     const [{ canDrag, isDragging }, drag, dragPreview] = useDrag(() => ({
       type: "piece",
       item: () => {
-        onPieceDragBegin(piece, square);
-        return { piece, square, id };
+        onPieceDragBegin(piece3, square);
+        return { piece: piece3, square, id };
       },
       end: (item, monitor) => {
-        onPieceDragEnd(piece, square);
+        onPieceDragEnd(piece3, square);
         const wasDropOutsideTheBoard = !monitor.didDrop();
         if (wasDropOutsideTheBoard) {
           if (dropOffBoardAction === "trash") {
             deletePieceFromSquare(square);
           }
-          onPieceDropOffBoard === null || onPieceDropOffBoard === void 0 ? void 0 : onPieceDropOffBoard(square, piece);
+          onPieceDropOffBoard === null || onPieceDropOffBoard === void 0 ? void 0 : onPieceDropOffBoard(square, piece3);
         }
       },
       collect: (monitor) => ({
-        canDrag: isDraggablePiece({ piece, sourceSquare: square }),
+        canDrag: isDraggablePiece({ piece: piece3, sourceSquare: square }),
         isDragging: !!monitor.isDragging()
       })
-    }), [piece, square, currentPosition, id]);
+    }), [piece3, square, currentPosition, id]);
     dragPreview(getEmptyImage(), { captureDraggingState: true });
     (0, import_react.useEffect)(() => {
       setPieceStyle((oldPieceStyle) => Object.assign(Object.assign({}, oldPieceStyle), { opacity: isDragging ? 0 : 1 }));
@@ -13216,16 +13216,16 @@
       }
     }, [currentPosition]);
     (0, import_react.useEffect)(() => {
-      setPieceStyle((oldPieceStyle) => Object.assign(Object.assign({}, oldPieceStyle), { cursor: arePiecesDraggable && isDraggablePiece({ piece, sourceSquare: square }) ? "-webkit-grab" : "default" }));
+      setPieceStyle((oldPieceStyle) => Object.assign(Object.assign({}, oldPieceStyle), { cursor: arePiecesDraggable && isDraggablePiece({ piece: piece3, sourceSquare: square }) ? "-webkit-grab" : "default" }));
     }, [square, currentPosition, arePiecesDraggable]);
     function getSingleSquareCoordinates() {
       return { sourceSq: squares[square] };
     }
-    return (0, import_jsx_runtime.jsx)("div", Object.assign({ ref: arePiecesDraggable && canDrag ? drag : null, onClick: () => onPieceClick(piece, square), "data-piece": piece, style: pieceStyle }, { children: typeof chessPieces[piece] === "function" ? chessPieces[piece]({
+    return (0, import_jsx_runtime.jsx)("div", Object.assign({ ref: arePiecesDraggable && canDrag ? drag : null, onClick: () => onPieceClick(piece3, square), "data-piece": piece3, style: pieceStyle }, { children: typeof chessPieces[piece3] === "function" ? chessPieces[piece3]({
       squareWidth: boardWidth / 8,
       isDragging,
       square
-    }) : (0, import_jsx_runtime.jsx)("svg", Object.assign({ viewBox: "1 1 43 43", width: boardWidth / 8, height: boardWidth / 8, style: { display: "block" } }, { children: (0, import_jsx_runtime.jsx)("g", { children: chessPieces[piece] }) })) }));
+    }) : (0, import_jsx_runtime.jsx)("svg", Object.assign({ viewBox: "1 1 43 43", width: boardWidth / 8, height: boardWidth / 8, style: { display: "block" } }, { children: (0, import_jsx_runtime.jsx)("g", { children: chessPieces[piece3] }) })) }));
   }
   function Square({ square, squareColor, setSquares, squareHasPremove, children }) {
     const squareRef = (0, import_react.useRef)(null);
@@ -13298,8 +13298,8 @@
         onRightClickUp(square);
       }
     }, onDragEnter: () => onDragOverSquare(square), onClick: () => {
-      const piece = currentPosition[square];
-      onSquareClick(square, piece);
+      const piece3 = currentPosition[square];
+      onSquareClick(square, piece3);
       clearArrows();
     }, onContextMenu: (e) => {
       e.preventDefault();
@@ -13346,16 +13346,16 @@
       if (!arePremovesAllowed)
         return [];
       premoves.forEach((premove, index) => {
-        const { sourceSq, targetSq, piece } = premove;
+        const { sourceSq, targetSq, piece: piece3 } = premove;
         const relatedPremovedPiece = result.find((p) => {
           var _a;
-          return p.piece === piece && ((_a = p.premovesRoute.at(-1)) === null || _a === void 0 ? void 0 : _a.targetSq) === sourceSq;
+          return p.piece === piece3 && ((_a = p.premovesRoute.at(-1)) === null || _a === void 0 ? void 0 : _a.targetSq) === sourceSq;
         });
         if (relatedPremovedPiece) {
           relatedPremovedPiece.premovesRoute.push({ sourceSq, targetSq, index });
         } else {
           result.push({
-            piece,
+            piece: piece3,
             // index is useful for scenarios where two or more pieces are targeting the same square
             premovesRoute: [{ sourceSq, targetSq, index }]
           });
@@ -14191,15 +14191,17 @@
     search(fen, { depth = 12, multipv = 1, elo = 0 }) {
       const job = this.q.then(() => new Promise((res, rej) => {
         const lines = [];
+        let info = { depth: 0, nodes: 0, nps: 0 };
         this.w.onerror = () => rej(new Error("Engine failed to load"));
         this.w.onmessage = (e) => {
-          const s = String(e.data);
+          const s = String(e.data), i = s.match(/^info depth (\d+).* nodes (\d+) nps (\d+)/);
+          if (i) info = { depth: +i[1], nodes: +i[2], nps: +i[3] };
           const m = s.match(/ multipv (\d+) score (cp|mate) (-?\d+)(?!.*bound).* pv (.+)/);
           if (m) {
             const n = +m[3], mate = m[2] === "mate" ? n : void 0;
             lines[+m[1] - 1] = { mate, cp: mate === void 0 ? n : Math.sign(n) * (1e4 - Math.abs(n) * 10), pv: m[4].split(" ") };
           }
-          if (s.startsWith("bestmove")) res({ best: s.split(" ")[1], lines });
+          if (s.startsWith("bestmove")) res({ best: s.split(" ")[1], lines, info });
         };
         const p = (c) => this.w.postMessage(c);
         p(`setoption name MultiPV value ${multipv}`);
@@ -14214,15 +14216,15 @@
     }
   };
   var uci = (m) => ({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
-  var STYLES = { Balanced: "Plays the position", Attacker: "Likes checks and captures", Defender: "Castles and regroups", Trickster: "Likes knights and surprises" };
+  var STYLES = { Beginner: "Simple moves, frequent mistakes", Attacker: "Presses forward with checks", Defender: "Castles and regroups", Tactician: "Hunts captures and combinations", Strategist: "Builds with pawns and structure", Trickster: "Surprises with knights", Endgame: "Trades toward simple positions", Balanced: "Plays the strongest it can at its level" };
   async function botMove(e, fen, elo, style) {
-    if (style === "Balanced" && elo >= 1320) return (await e.search(fen, { elo, depth: 14 })).best;
+    if ((style === "Balanced" || style === "Beginner") && elo >= 1320) return (await e.search(fen, { elo, depth: 14 })).best;
     const r = await e.search(fen, { depth: Math.min(14, 1 + Math.floor(elo / 180)), multipv: elo >= 2300 ? 1 : elo < 900 ? 20 : 6 });
     if (elo >= 2300) return r.best;
     const temp = Math.max(8, 320 * Math.exp(-elo / 650)), top = r.lines[0].cp;
     const w = r.lines.map((l) => {
       const m = new Chess(fen).move(uci(l.pv[0]));
-      const liked = style === "Attacker" ? /[x+]/.test(m.san) : style === "Defender" ? /O-O/.test(m.san) || (m.color === "w" ? m.to[1] < m.from[1] : m.to[1] > m.from[1]) : style === "Trickster" ? m.piece === "n" || m.san.includes("+") : false;
+      const fwd = m.color === "w" ? m.to[1] > m.from[1] : m.to[1] < m.from[1], liked = { Attacker: m.san.includes("+") || fwd && m.piece !== "p", Defender: /O-O/.test(m.san) || !fwd, Tactician: /[x+=]/.test(m.san), Strategist: m.piece === "p" || /O-O/.test(m.san), Trickster: m.piece === "n" || m.san.includes("+"), Endgame: !!m.captured && m.captured !== "p" }[style];
       return Math.exp((l.cp - top + (liked ? Math.min(60, temp) : 0)) / temp);
     });
     let x = Math.random() * w.reduce((a, b) => a + b, 0);
@@ -14237,22 +14239,44 @@
   }
 
   // src/Review.tsx
-  var import_react2 = __toESM(require_react(), 1);
+  var import_react4 = __toESM(require_react(), 1);
+
+  // src/judge.ts
+  var import_react3 = __toESM(require_react(), 1);
 
   // src/util.ts
-  var THEMES = { Brown: ["#f0d9b5", "#b58863"], Green: ["#eeeed2", "#769656"], Blue: ["#dee3e6", "#8ca2ad"] };
+  var import_react2 = __toESM(require_react(), 1);
+  var THEMES = { "Classic Wood": ["#f0d9b5", "#b58863"], Blue: ["#dee8f5", "#6d8fbf"], Ocean: ["#d5f3f6", "#2b7a99"], Midnight: ["#8d9bb8", "#3a4766"], Arctic: ["#f8fbff", "#a9bcd0"], Emerald: ["#dcedd5", "#3f7a52"], Rose: ["#f6dde2", "#a45468"], Purple: ["#e8defa", "#7656a8"], Sand: ["#f7ecd2", "#ac8f68"], Graphite: ["#d5d8de", "#59606d"] };
+  var SETS = { Classic: "Traditional tournament Staunton", Merida: "Elegant and refined", Berlin: "Crisp competitive shapes", Letter: "Chess notation letters", Glass: "Translucent with soft highlights", Modern: "Rounded geometric forms", "3D": "Shaded, with depth", Neon: "Glowing cyan and blue edges", Minimal: "Flat, simple silhouettes", Royale: "Detailed decorative forms" };
   var get2 = (k, d) => localStorage.getItem(k) ?? d;
+  var piece = (code, set = get2("pieces", "Classic")) => `pieces/${set.toLowerCase()}/${code}.svg`;
+  var CODES = ["wK", "wQ", "wR", "wB", "wN", "wP", "bK", "bQ", "bR", "bB", "bN", "bP"];
   var theme = () => {
-    const [l, d] = THEMES[get2("theme", "Brown")];
-    return { customLightSquareStyle: { background: l }, customDarkSquareStyle: { background: d } };
+    const [l, d] = THEMES[get2("theme", "Classic Wood")] ?? THEMES["Classic Wood"];
+    return {
+      customLightSquareStyle: { backgroundColor: l },
+      customDarkSquareStyle: { backgroundColor: d },
+      showBoardNotation: get2("coords", "on") === "on",
+      animationDuration: +get2("anim", "200"),
+      customPieces: Object.fromEntries(CODES.map((c) => [c, ({ squareWidth }) => (0, import_react2.createElement)("img", { src: piece(c), alt: c, draggable: false, style: { width: squareWidth, height: squareWidth } })]))
+    };
   };
+  function applyMode() {
+    const m = get2("mode", "light");
+    const R = document.documentElement;
+    R.dataset.density = get2("density", "");
+    R.dataset.motion = get2("motion", "");
+    const a = get2("accent", "");
+    a ? R.style.setProperty("--blue", a) : R.style.removeProperty("--blue");
+    R.dataset.mode = m === "system" ? matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" : m;
+  }
   var ac;
   function beep(san) {
     if (get2("sound", "on") !== "on") return;
     ac ??= new AudioContext();
     const o = ac.createOscillator(), g = ac.createGain();
     o.frequency.value = san.includes("+") || san.includes("#") ? 700 : san.includes("x") ? 180 : 320;
-    g.gain.setValueAtTime(0.15, ac.currentTime);
+    g.gain.setValueAtTime(1e-3 + 0.3 * +get2("volume", "0.5"), ac.currentTime);
     g.gain.exponentialRampToValueAtTime(1e-3, ac.currentTime + 0.12);
     o.connect(g).connect(ac.destination);
     o.start();
@@ -14267,31 +14291,86 @@ B01 Scandinavian Defense:e4 d5
 D06 Queen's Gambit:d4 d5 c4
 E60 King's Indian Defense:d4 Nf6 c4 g6
 D00 London System:d4 d5 Bf4
-A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
+A10 English Opening:c4
+C42 Petrov Defense:e4 e5 Nf3 Nf6
+C45 Scotch Game:e4 e5 Nf3 Nc6 d4
+C30 King's Gambit:e4 e5 f4
+B07 Pirc Defense:e4 d6 d4 Nf6
+B90 Sicilian Najdorf:e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6
+D10 Slav Defense:d4 d5 c4 c6
+E20 Nimzo-Indian Defense:d4 Nf6 c4 e6 Nc3 Bb4
+A04 Reti Opening:Nf3`.split("\n").map((l) => l.split(":"));
   var opening = (m) => BOOK.filter(([, l]) => (m.join(" ") + " ").startsWith(l + " ")).sort((a, b) => b[1].length - a[1].length)[0]?.[0] ?? "";
   var isBook = (m) => BOOK.some(([, l]) => (l + " ").startsWith(m.join(" ") + " "));
+  var icon = (n, size2 = 18) => (0, import_react2.createElement)("img", { src: `icons/${n}.svg`, width: size2, height: size2, alt: "", className: "ic" });
+  var ART = { "\u2659": "icons/businessman.svg", "\u2658": "icons/businesswoman.svg", "\u2654": "icons/manager.svg", "\u265F": "pieces/royale/bP.svg", "\u265B": "pieces/royale/bQ.svg", "\u265E": "pieces/royale/bN.svg", "\u265C": "pieces/royale/bR.svg", "\u265D": "pieces/royale/bB.svg", "\u2694": "icons/sports-mode.svg" };
+  var art = (v, cls = "") => v.startsWith("data:") || ART[v] ? (0, import_react2.createElement)("img", { src: ART[v] ?? v, alt: "", className: cls }) : v ? (0, import_react2.createElement)("i", { className: cls }, v) : null;
+
+  // src/judge.ts
+  var COL = { Brilliant: "#28b9d9", Great: "#37a96b", Best: "#279b65", Excellent: "#83bb63", Good: "#8b9aaf", Book: "#438be9", Inaccuracy: "#e8be42", Mistake: "#ed9443", "Missed Win": "#e49b43", Blunder: "#e45d65", "Missed Mate": "#d94e58" };
+  var ICON = { Brilliant: "g-flash-on", Great: "g-like", Best: "g-approval", Excellent: "g-ok", Good: "g-checkmark", Book: "g-reading", Inaccuracy: "g-about", Mistake: "g-questions", "Missed Win": "g-disapprove", Blunder: "g-high-priority", "Missed Mate": "g-cancel" };
+  var VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 99 };
+  async function look(e, fen, depth) {
+    const c = new Chess(fen);
+    if (c.isGameOver()) return { best: "", lines: [{ cp: c.isCheckmate() ? -1e4 : 0, pv: [] }] };
+    return e.search(fen, { depth, multipv: 2 });
+  }
+  function judge(a, b, before, c, m, moves) {
+    const x = a.lines[0], y = b.lines[0], w0 = win(x.cp), w1 = win(-y.cp), best = m.lan === a.best, loss = best ? 0 : Math.max(0, w0 - w1);
+    let label = isBook(moves) && loss < 5 ? "Book" : best ? "Best" : x.mate > 0 && !(y.mate <= 0 || y.cp === -1e4) ? "Missed Mate" : w0 > 80 && w1 < 60 ? "Missed Win" : loss >= 20 ? "Blunder" : loss >= 10 ? "Mistake" : loss >= 5 ? "Inaccuracy" : loss >= 2 ? "Good" : "Excellent";
+    const takes = c.moves({ verbose: true }).filter((t) => t.to === m.to);
+    if (label === "Best" && a.lines[1] && w0 - win(a.lines[1].cp) >= 15) label = "Great";
+    if ((label === "Best" || label === "Great") && m.piece !== "p" && w1 > 50 && w0 < 95 && VAL[m.piece] - (VAL[m.captured] ?? 0) >= 2 && takes.some((t) => {
+      if (VAL[t.piece] < VAL[m.piece]) return true;
+      const d = new Chess(c.fen());
+      d.move(t);
+      return !d.moves({ verbose: true }).some((z) => z.to === m.to);
+    })) label = "Brilliant";
+    const clamp = (v) => Math.max(-1e3, Math.min(1e3, v));
+    return { cpl: best ? 0 : Math.max(0, clamp(x.cp) - clamp(-y.cp)), san: m.san, label, loss, best: a.best, pv: x.pv, before, after: c.fen(), cp: (m.color === "w" ? -1 : 1) * y.cp, acc: Math.max(0, Math.min(100, 103.17 * Math.exp(-0.0435 * loss) - 3.17)) };
+  }
+  function useLive(engine, moves, on) {
+    const cache = (0, import_react3.useRef)(/* @__PURE__ */ new Map()), [grades, set] = (0, import_react3.useState)([]);
+    (0, import_react3.useEffect)(() => {
+      let live = true;
+      if (!on || !moves) {
+        set([]);
+        return;
+      }
+      const ev = (f) => {
+        if (!cache.current.has(f)) cache.current.set(f, look(engine, f, 12));
+        return cache.current.get(f);
+      };
+      (async () => {
+        const c = new Chess(), out = [];
+        for (const [i, san] of moves.entries()) {
+          const before = c.fen(), m = c.move(san), after = c.fen(), a = await ev(before), b = await ev(after);
+          if (!live) return;
+          out.push(judge(a, b, before, c, m, moves.slice(0, i + 1)));
+          set([...out]);
+        }
+      })().catch(() => {
+      });
+      return () => {
+        live = false;
+      };
+    }, [moves?.join(" "), on]);
+    return grades;
+  }
 
   // src/Review.tsx
   var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
-  var COL = { Book: "#4a90d9", Best: "#81b64c", Excellent: "#a8d36f", Good: "#c9ced6", Inaccuracy: "#f2c14e", Mistake: "#f08c3a", "Missed Win": "#f08c3a", Blunder: "#e5534b", "Missed Mate": "#e5534b" };
-  async function look(e, fen) {
-    const c = new Chess(fen);
-    if (c.isGameOver()) return { best: "", lines: [{ cp: c.isCheckmate() ? -1e4 : 0, pv: [] }] };
-    return e.search(fen, { depth: 13 });
-  }
   function Review({ rec, engine, onAccuracy }) {
-    const [rows, setRows] = (0, import_react2.useState)([]), [i, setI] = (0, import_react2.useState)(0), [retry, setRetry] = (0, import_react2.useState)(false), [note, setNote] = (0, import_react2.useState)(""), [line, setLine] = (0, import_react2.useState)("");
-    (0, import_react2.useEffect)(() => {
+    const [rows, setRows] = (0, import_react4.useState)([]), [i, setI] = (0, import_react4.useState)(rec.color === "w" ? 0 : 1), [retry, setRetry] = (0, import_react4.useState)(false), [note, setNote] = (0, import_react4.useState)(""), [line, setLine] = (0, import_react4.useState)("");
+    (0, import_react4.useEffect)(() => {
       let live = true;
       (async () => {
         const c = new Chess(), out = [];
-        let a = await look(engine, c.fen());
+        let a = await look(engine, c.fen(), +get2("rdepth", "13"));
         for (const san of rec.moves) {
           if (!live) return;
-          const before = c.fen(), m = c.move(san), b = await look(engine, c.fen()), x = a.lines[0], y = b.lines[0];
-          const w0 = win(x.cp), w1 = win(-y.cp), best = m.lan === a.best, loss = best ? 0 : Math.max(0, w0 - w1);
-          const label = isBook(rec.moves.slice(0, out.length + 1)) && loss < 5 ? "Book" : best ? "Best" : x.mate > 0 && !(y.mate <= 0 || y.cp === -1e4) ? "Missed Mate" : w0 > 80 && w1 < 60 ? "Missed Win" : loss >= 20 ? "Blunder" : loss >= 10 ? "Mistake" : loss >= 5 ? "Inaccuracy" : loss >= 2 ? "Good" : "Excellent";
-          out.push({ san, label, loss, best: a.best, pv: x.pv, before, after: c.fen(), cp: (m.color === "w" ? -1 : 1) * y.cp, acc: Math.max(0, Math.min(100, 103.17 * Math.exp(-0.0435 * loss) - 3.17)) });
+          const before = c.fen(), m = c.move(san), b = await look(engine, c.fen(), +get2("rdepth", "13"));
+          out.push(judge(a, b, before, c, m, rec.moves.slice(0, out.length + 1)));
           if (live) setRows([...out]);
           a = b;
         }
@@ -14302,6 +14381,7 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
         live = false;
       };
     }, []);
+    const me = rec.color === "w" ? 0 : 1;
     const done = rows.length === rec.moves.length, r = rows[i];
     const go = (n) => {
       setI(n);
@@ -14322,7 +14402,7 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
         return;
       }
       setNote("Checking\u2026");
-      const [a, b] = [await look(engine, r.before), await look(engine, c.fen())];
+      const [a, b] = [await look(engine, r.before, 13), await look(engine, c.fen(), 13)];
       setNote(m.lan === a.best || win(a.lines[0].cp) - win(-b.lines[0].cp) < 2 ? `${m.san} is a strong move.` : `${m.san} is not good enough. Try again.`);
     }
     const bad = r && r.loss >= 5;
@@ -14361,24 +14441,36 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
           rec.opp,
           " (",
           rec.elo,
-          "). Rating ",
+          "), ",
+          rec.tc,
+          ", ",
+          new Date(rec.id).toLocaleDateString(),
+          ". Rating ",
           rec.delta >= 0 ? "+" : "",
           rec.delta
         ] }),
         !done ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: note || `Analyzing move ${rows.length + 1} of ${rec.moves.length}\u2026` }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { children: [
-          "Accuracy: White ",
-          acc(0),
-          ", Black ",
-          acc(1)
+          "Your accuracy: ",
+          acc(me)
         ] }),
+        (() => {
+          const mine = rows.filter((_, n2) => (n2 % 2 ? "b" : "w") === rec.color), n = (l) => mine.filter((x) => x.label === l).length;
+          return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "grid", children: [["Avg. CP loss", mine.length ? Math.round(mine.reduce((t, x) => t + x.cpl, 0) / mine.length) : "\u2013"], ...["Brilliant", "Great", "Best", "Mistake", "Blunder"].map((l) => [l, n(l)])].map(([k, v]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+            k,
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: v })
+          ] }, k)) });
+        })(),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("svg", { viewBox: "0 0 300 80", className: "graph", children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("line", { x1: "0", y1: "40", x2: "300", y2: "40" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("polygon", { points: `0,40 ${rows.map((x, n) => `${n * 300 / Math.max(1, rec.moves.length - 1)},${80 - win(x.cp) * 0.8}`).join(" ")} ${(rows.length - 1) * 300 / Math.max(1, rec.moves.length - 1)},40` }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("polyline", { points: rows.map((x, n) => `${n * 300 / Math.max(1, rec.moves.length - 1)},${80 - win(x.cp) * 0.8}`).join(" ") }),
-          rows.map((x, n) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: n * 300 / Math.max(1, rec.moves.length - 1), cy: 80 - win(x.cp) * 0.8, r: n === i ? 4 : 2.5, fill: COL[x.label], onClick: () => go(n) }, n))
+          rows.map((x, n) => n % 2 === me && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: n * 300 / Math.max(1, rec.moves.length - 1), cy: 80 - win(x.cp) * 0.8, r: n === i ? 4 : 2.5, fill: COL[x.label], onClick: () => go(n) }, n))
         ] }),
         r && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("b", { style: { color: COL[r.label] }, children: [
+              icon(ICON[r.label], 22),
+              " ",
               r.san,
               ": ",
               r.label
@@ -14397,9 +14489,9 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
             }, children: m.san }, n))
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { onClick: () => go(Math.max(0, i - 1)), children: "\u25C0" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { onClick: () => go(Math.min(rows.length - 1, i + 1)), children: "\u25B6" }),
-            bad && (i % 2 ? "b" : "w") === rec.color && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { onClick: () => {
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { onClick: () => go(i > 1 ? i - 2 : i), children: icon("left") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { onClick: () => go(i + 2 < rows.length ? i + 2 : i), children: icon("right") }),
+            bad && (i % 2 ? "b" : "w") === rec.color && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { className: "go", onClick: () => {
               setRetry(true);
               setLine("");
               setNote("Find a better move.");
@@ -14408,18 +14500,23 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
           ] }),
           done && note && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: note })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("ol", { className: "moves", children: rows.map((x, n) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { className: n === i ? "on" : "", onClick: () => go(n), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { color: COL[x.label] }, children: "\u25CF" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("ol", { className: "moves", children: rows.map((x, n) => n % 2 === me && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { className: n === i ? "on" : "", onClick: () => go(n), children: [
+          icon(ICON[x.label], 18),
           " ",
-          n % 2 ? "" : `${n / 2 + 1}. `,
+          Math.floor(n / 2) + 1,
+          me ? "..." : ".",
+          " ",
           x.san
         ] }) }, n)) })
       ] })
     ] });
   }
 
+  // src/More.tsx
+  var import_react6 = __toESM(require_react(), 1);
+
   // src/Extra.tsx
-  var import_react3 = __toESM(require_react(), 1);
+  var import_react5 = __toESM(require_react(), 1);
   var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
   var pct = (n, d) => d ? Math.round(100 * n / d) + "%" : "\u2013";
   var avg = (a) => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : "\u2013";
@@ -14445,49 +14542,81 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "go", onClick: () => go("Play"), children: resume ? "Continue your game" : "Play computer" }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Grid, { d: ["Bullet", "Blitz", "Rapid", "Classical"].map((c) => {
         const r = h.find((x) => x.rated && x.cat === c);
-        return [c, r ? r.before + r.delta : 1200];
+        return [c, /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+          r ? r.before + r.delta : 1200,
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { className: r?.delta < 0 ? "down" : "up", children: [
+            " ",
+            r && icon(r.delta < 0 ? "down" : "up", 12),
+            r && Math.abs(r.delta)
+          ] })
+        ] })];
       }) }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Grid, { d: [["Win rate", pct(h.filter((r) => r.score === 1).length, h.length)], ["Current streak", streaks(h)[0]], ["Average accuracy", avg(h.filter((r) => r.acc != null).map((r) => r.acc))]] }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Recent games" }),
-      h.length ? h.slice(0, 5).map((r) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+      h.length ? h.slice(0, 5).map((r) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: ["down", "", "up"][r.score * 2], children: [
+        icon("sports-mode", 14),
+        " ",
         ["Loss", "Draw", "Win"][r.score * 2],
         " vs ",
         r.opp,
         " (",
         r.elo,
         "), ",
-        r.tc
-      ] }, r.id)) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Play a game and it will show up here." })
+        r.tc,
+        ", ",
+        r.delta >= 0 ? "+" : "",
+        r.delta,
+        ", ",
+        new Date(r.id).toLocaleDateString()
+      ] }, r.id)) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Play a game and it will show up here." }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: () => go("Analysis"), children: "Analysis board" }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Latest achievements" }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "row", children: achievements(h).filter((a) => a[1]).slice(-3).map((a) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+        "\u{1F3C6} ",
+        a[0]
+      ] }, a[0])) })
     ] });
   }
   function Stats({ h }) {
-    const [cat, setCat] = (0, import_react3.useState)("Rapid");
-    const g = h.filter((r) => r.cat === cat), ratings = [1200, ...g.filter((r) => r.rated).reverse().map((r) => r.before + r.delta)];
+    const [cat, setCat] = (0, import_react5.useState)("Rapid"), [days, setDays] = (0, import_react5.useState)(0);
+    const g = h.filter((r) => r.cat === cat && (!days || r.id > Date.now() - days * 864e5)), ratings = [1200, ...g.filter((r) => r.rated).reverse().map((r) => r.before + r.delta)];
     const lo = Math.min(...ratings) - 20, hi = Math.max(...ratings) + 20, n = (s) => g.filter((r) => r.score === s).length;
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "panel wide", children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Statistics" }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "row", children: ["Bullet", "Blitz", "Rapid", "Classical"].map((c) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: c === cat ? "on" : "", onClick: () => setCat(c), children: c }, c)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("svg", { viewBox: "0 0 300 80", className: "graph", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("polyline", { points: ratings.map((r, i) => `${i * 300 / Math.max(1, ratings.length - 1)},${80 - 80 * (r - lo) / (hi - lo)}`).join(" ") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("select", { value: days, onChange: (e) => setDays(+e.target.value), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: 0, children: "All time" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: 7, children: "Last 7 days" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: 30, children: "Last 30 days" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "-4 -4 308 88", className: "graph", children: [
+        ratings.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("circle", { cx: i * 300 / Math.max(1, ratings.length - 1), cy: 80 - 80 * (r - lo) / (hi - lo), r: "3", fill: "#2878f0", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("title", { children: r }) }, i)),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("polyline", { points: ratings.map((r, i) => `${i * 300 / Math.max(1, ratings.length - 1)},${80 - 80 * (r - lo) / (hi - lo)}`).join(" ") })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Grid, { d: [["Rating", ratings.at(-1)], ["Highest", Math.max(...ratings)], ["Games", g.length], ["Wins", pct(n(1), g.length)], ["Draws", pct(n(0.5), g.length)], ["Losses", pct(n(0), g.length)], ["Win streak", streaks(g)[0]], ["Longest streak", streaks(g)[1]], ["As White", g.filter((r) => r.color === "w").length], ["As Black", g.filter((r) => r.color === "b").length], ["Average opponent", avg(g.map((r) => r.elo))], ["Best accuracy", Math.max(0, ...g.map((r) => r.acc ?? 0)) || "\u2013"]] })
     ] });
   }
-  function Achievements({ h }) {
+  function achievements(h) {
     const wins = h.filter((r) => r.score === 1), best = streaks(h)[1];
     const list = [["First victory", wins.length > 0], ["First checkmate", wins.some((r) => r.reason === "checkmate")], ...[10, 50, 100].map((n) => [`${n} games played`, h.length >= n]), ...[1e3, 1500, 2e3, 2500].map((n) => [`Beat a ${n}-rated bot`, wins.some((r) => r.elo >= n)]), ["First 90% accuracy game", h.some((r) => r.acc >= 90)], ["Five wins in a row", best >= 5], ["Ten wins in a row", best >= 10]];
+    return list;
+  }
+  function Achievements({ h }) {
+    const list = achievements(h);
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "panel wide", children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Achievements" }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Grid, { d: list.map(([k, v]) => [k, v ? "\u{1F3C6}" : "\u{1F512}"]) })
     ] });
   }
   function Analysis({ engine }) {
-    const [start, setStart] = (0, import_react3.useState)(new Chess().fen()), [moves, setMoves] = (0, import_react3.useState)([]), [text, setText] = (0, import_react3.useState)(""), [depth, setDepth] = (0, import_react3.useState)(14), [res, setRes] = (0, import_react3.useState)(null), [flip, setFlip] = (0, import_react3.useState)(false), [err, setErr] = (0, import_react3.useState)("");
+    const [start, setStart] = (0, import_react5.useState)(new Chess().fen()), [moves, setMoves] = (0, import_react5.useState)([]), [text, setText] = (0, import_react5.useState)(""), [depth, setDepth] = (0, import_react5.useState)(+get2("adepth", "13")), [res, setRes] = (0, import_react5.useState)(null), [flip, setFlip] = (0, import_react5.useState)(false), [err, setErr] = (0, import_react5.useState)("");
     const c = new Chess(start);
     moves.forEach((m) => c.move(m));
     const fen = c.fen();
-    (0, import_react3.useEffect)(() => {
+    (0, import_react5.useEffect)(() => {
       let live = true;
       setRes(null);
-      if (!c.isGameOver()) engine.search(fen, { depth }).then((r) => live && setRes(r)).catch((e) => setErr(e.message));
+      if (!c.isGameOver()) engine.search(fen, { depth }).then((r) => live && setRes({ ...r, fen })).catch((e) => setErr(e.message));
       return () => {
         live = false;
       };
@@ -14510,9 +14639,10 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
         setErr("That FEN or PGN could not be read.");
       }
     }
-    const l = res?.lines[0], sign = c.turn() === "w" ? 1 : -1, p = new Chess(fen);
+    const cur = res?.fen === fen ? res : null, l = cur?.lines[0], sign = c.turn() === "w" ? 1 : -1, p = new Chess(fen);
     const pv = l?.pv.slice(0, 8).map((u) => p.move(uci(u)).san).join(" ");
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("main", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "eval", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { height: win(l ? sign * l.cp : 0) + "%" } }) }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("section", { className: "board", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
         Chessboard,
         {
@@ -14529,12 +14659,26 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
               return false;
             }
           },
-          customArrows: res?.best ? [[res.best.slice(0, 2), res.best.slice(2, 4), "#4a90d9"]] : []
+          customArrows: cur?.best ? [[cur.best.slice(0, 2), cur.best.slice(2, 4), "#4a90d9"]] : []
         }
       ) }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("aside", { className: "panel", children: [
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Analysis board" }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: err || (c.isGameOver() ? "Game over" : l ? `Eval ${l.mate !== void 0 ? "mate in " + Math.abs(l.mate) : (sign * l.cp / 100).toFixed(2)}. Best line: ${pv}` : "Thinking\u2026") }),
+        res?.info && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("details", { className: "mono", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("summary", { children: "Engine details" }),
+          "Depth ",
+          res.info.depth,
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("br", {}),
+          "Nodes ",
+          res.info.nodes.toLocaleString(),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("br", {}),
+          "Nodes/s ",
+          res.info.nps.toLocaleString(),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("br", {}),
+          "Best ",
+          res.best
+        ] }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("textarea", { rows: 4, placeholder: "Paste a FEN or PGN", value: text, onChange: (e) => setText(e.target.value) }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: load, children: "Load position" }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
@@ -14556,7 +14700,7 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
   }
   var PUZZLES = [["Back rank mate", "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "Rd8#"], ["Queen and bishop mate", "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", "Qxf7#"], ["Smothered mate", "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1", "Nf7#"], ["Punish the weak king", "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2", "Qh4#"], ["Knight fork", "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1", "Nc7+"], ["Skewer", "4q3/4k3/8/8/8/8/8/R5K1 w - - 0 1", "Re1+"]];
   function Puzzles() {
-    const [i, setI] = (0, import_react3.useState)(0), [done, setDone] = (0, import_react3.useState)(() => JSON.parse(get2("puzzles", "[]"))), [tries, setTries] = (0, import_react3.useState)(() => +get2("tries", "0")), [pos, setPos] = (0, import_react3.useState)(""), [msg, setMsg] = (0, import_react3.useState)("");
+    const [i, setI] = (0, import_react5.useState)(0), [done, setDone] = (0, import_react5.useState)(() => JSON.parse(get2("puzzles", "[]"))), [tries, setTries] = (0, import_react5.useState)(() => +get2("tries", "0")), [pos, setPos] = (0, import_react5.useState)(""), [msg, setMsg] = (0, import_react5.useState)("");
     const [title, fen, answer] = PUZZLES[i];
     function drop(from, to) {
       const c = new Chess(fen);
@@ -14600,57 +14744,306 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
       ] })
     ] });
   }
-  function Settings() {
-    const [, refresh] = (0, import_react3.useState)(0), set = (k, v) => {
-      localStorage.setItem(k, v);
-      refresh((n) => n + 1);
+
+  // src/More.tsx
+  var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+  var put = (k, v) => {
+    localStorage.setItem(k, v);
+    applyMode();
+  };
+  var level = (e) => ["Beginner", "Easy", "Intermediate", "Advanced", "Expert", "Master"][[500, 900, 1400, 1900, 2300, 9999].findIndex((x) => e < x)];
+  var NAMES = ["Jimmy", "Sofia", "Marco", "Luna", "Oscar", "Nina", "Leo", "Priya", "Hugo", "Mia", "Kenji", "Olga"].sort(() => Math.random() - 0.5);
+  var CARDS = [["Beginner", 200, "N"], ["Attacker", 1100, "Q"], ["Defender", 900, "R"], ["Tactician", 1500, "B"], ["Strategist", 1700, "P"], ["Trickster", 1300, "N"], ["Endgame", 1900, "K"], ["Balanced", 2500, "K"]].map(([style, elo, p], i) => ({ style, elo, p, name: NAMES[i] + " Bot" }));
+  function Bots({ cfg, set, start }) {
+    const [f, setF] = (0, import_react6.useState)("All");
+    const sel = (k, label, o) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+      label,
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("select", { value: cfg[k], onChange: (e) => set({ ...cfg, [k]: e.target.value }), children: o.map((v) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: v, children: v === "w" ? "White" : v === "b" ? "Black" : v }, v)) })
+    ] });
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("main", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "wide", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "row", children: ["All", ...Object.keys(STYLES)].map((s) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: f === s ? "on" : "", onClick: () => setF(s), children: s === "Balanced" ? "Strong engine" : s }, s)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "cards", children: CARDS.filter((c) => f === "All" || c.style === f).map((c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { className: "card" + (cfg.style === c.style ? " sel" : ""), onClick: () => set({ ...cfg, name: c.name, elo: c.elo, style: c.style }), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: piece("b" + c.p), width: 56, alt: "" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("b", { children: [
+            c.name,
+            " (",
+            c.elo,
+            ")"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+            c.style === "Balanced" ? "Strong engine" : c.style,
+            " \xB7 ",
+            level(c.elo)
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: STYLES[c.style] })
+        ] }, c.style)) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("aside", { className: "panel", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: cfg.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "big", children: cfg.elo }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "range", min: 100, max: 2500, step: 50, value: cfg.elo, onChange: (e) => set({ ...cfg, elo: +e.target.value }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "row", children: [100, 500, 900, 1300, 1700, 2100, 2500].map((n) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => set({ ...cfg, elo: n }), children: n }, n)) }),
+        sel("style", "Personality", Object.keys(STYLES)),
+        sel("color", "Your color", ["random", "w", "b"]),
+        sel("tc", "Time control", ["1+0", "2+1", "3+0", "3+2", "5+0", "5+3", "10+0", "10+5", "15+10", "30+0", "Unlimited"]),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: "row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "checkbox", checked: cfg.rated, onChange: (e) => set({ ...cfg, rated: e.target.checked }) }),
+          "Rated"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: "row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "checkbox", checked: get2("live", "off") === "on", onChange: (e) => {
+            put("live", e.target.checked ? "on" : "off");
+            set({ ...cfg });
+          } }),
+          "Live move review"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "go", onClick: start, children: "Start game" }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: "Ratings are approximate difficulty levels." })
+      ] })
+    ] });
+  }
+  function Tools({ flip, go, resign, fresh }) {
+    const [, r] = (0, import_react6.useState)(0), tog = (k) => {
+      put(k, get2(k, "on") === "on" ? "off" : "on");
+      r((n) => n + 1);
     };
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "row", children: [["Flip board", "synchronize", flip], ["Board settings", "settings", () => go("Settings")], ["Coordinates", "grid", () => tog("coords")], ["Sound", "speaker", () => tog("sound")], ["Fullscreen", "frame", () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()], ["Resign", "cancel", resign], ["New game", "plus", fresh]].map(([t, I, f]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { title: t, onClick: f, children: icon(I, 20) }, t)) });
+  }
+  function Profile({ p, h, name, edit }) {
+    const [tab, setTab] = (0, import_react6.useState)("Overview"), rated = h.filter((r) => r.rated);
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "wide", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "banner", children: [
+        name,
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("small", { children: [
+          "Member since ",
+          new Date(p.since ?? h.at(-1)?.id ?? Date.now()).toLocaleDateString()
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "row", children: ["Overview", "Games", "Statistics", "Achievements", "Edit"].map((t) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: tab === t ? "on" : "", onClick: () => setTab(t), children: t }, t)) }),
+      tab === "Overview" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "grid", children: [...["Bullet", "Blitz", "Rapid", "Classical"].map((c) => {
+        const r = rated.find((x) => x.cat === c);
+        return [c, r ? r.before + r.delta : 1200];
+      }), ["Highest", Math.max(1200, ...rated.map((r) => r.before + r.delta))], ["Games", h.length], ["Win rate", h.length ? Math.round(100 * h.filter((r) => r.score === 1).length / h.length) + "%" : "\u2013"]].map(([k, v]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+        k,
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: v })
+      ] }, k)) }),
+      tab === "Games" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "panel wide", children: h.length ? h.map((r) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+        ["Loss", "Draw", "Win"][r.score * 2],
+        " vs ",
+        r.opp,
+        " (",
+        r.elo,
+        ") \xB7 ",
+        r.tc,
+        " \xB7 ",
+        opening(r.moves)
+      ] }, r.id)) : "No games yet." }),
+      tab === "Statistics" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Stats, { h }),
+      tab === "Achievements" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Achievements, { h }),
+      tab === "Edit" && edit
+    ] });
+  }
+  function Explorer({ h }) {
+    const [m, setM] = (0, import_react6.useState)([]), c = new Chess();
+    m.forEach((x) => c.move(x));
+    const key = m.join(" ") + (m.length ? " " : ""), next = {};
+    BOOK.forEach(([name, l]) => {
+      if ((l + " ").startsWith(key)) {
+        const n = l.split(" ")[m.length];
+        if (n) (next[n] ??= []).push(name);
+      }
+    });
+    const games = h.filter((r) => (r.moves.join(" ") + " ").startsWith(key));
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("main", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("section", { className: "board", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Chessboard, { position: c.fen(), ...theme(), arePiecesDraggable: false }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("aside", { className: "panel", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: opening(m) || "Opening explorer" }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: m.join(" ") || "Starting position" }),
+        Object.entries(next).map(([n, v]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { onClick: () => setM([...m, n]), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: n }),
+          " ",
+          v.slice(0, 3).join(", ")
+        ] }, n)),
+        !Object.keys(next).length && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "End of the built-in book." }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { children: [
+          "Your games here: ",
+          games.length,
+          ", won ",
+          games.filter((r) => r.score === 1).length
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => setM(m.slice(0, -1)), children: "Back" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => setM([]), children: "Reset" })
+        ] })
+      ] })
+    ] });
+  }
+  function Settings({ go }) {
+    const [tab, setTab] = (0, import_react6.useState)("Appearance"), [, r] = (0, import_react6.useState)(0), set = (k, v) => {
+      put(k, v);
+      r((n) => n + 1);
+    };
+    const pick = (k, d, label, o) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+      label,
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("select", { value: get2(k, d), onChange: (e) => set(k, e.target.value), children: o.map(([v, t]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: v, children: t }, v)) })
+    ] });
+    const tog = (k, label) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: "row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "checkbox", checked: get2(k, "on") === "on", onChange: (e) => set(k, e.target.checked ? "on" : "off") }),
+      label
+    ] });
     const save = () => {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...localStorage })]));
-      a.download = "datagon-backup.json";
+      a.download = "chesstia-backup.json";
       a.click();
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "panel wide", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Settings" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-        "Board colors",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("select", { value: get2("theme", "Brown"), onChange: (e) => set("theme", e.target.value), children: Object.keys(THEMES).map((t) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { children: t }, t)) })
+    const depth = ["10", "13", "16"].map((v) => [v, v]);
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("main", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("aside", { className: "panel side", children: ["Profile", "Appearance", "Chessboard", "Pieces", "Board themes", "Gameplay", "Engine", "Sound", "Local data"].map((t) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: tab === t ? "on" : "", onClick: () => t === "Profile" ? go("Profile") : setTab(t), children: t }, t)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "panel wide", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: tab }),
+        ["Appearance", "Chessboard", "Pieces", "Board themes"].includes(tab) && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "preview", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Chessboard, { position: "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4", arePiecesDraggable: false, ...theme() }) }),
+        tab === "Appearance" && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          pick("mode", "light", "Theme", [["light", "Light"], ["dark", "Dark"], ["system", "System"]]),
+          pick("accent", "", "Accent color", [["", "Blue"], ["#1457c5", "Deep blue"], ["#1798b8", "Cyan"], ["#7656a8", "Purple"]]),
+          pick("density", "", "Density", [["", "Comfortable"], ["compact", "Compact"]]),
+          pick("motion", "", "Interface animation", [["", "On"], ["off", "Off"]])
+        ] }),
+        tab === "Chessboard" && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          tog("coords", "Coordinates"),
+          tog("legal", "Legal move indicators"),
+          tog("last", "Last-move highlight"),
+          pick("anim", "200", "Piece animation", [["0", "Off"], ["200", "Normal"], ["500", "Slow"]]),
+          pick("orient", "", "Orientation", [["", "My color at the bottom"], ["flip", "Flipped"]])
+        ] }),
+        tab === "Pieces" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "cards", children: Object.entries(SETS).map(([n, d]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { className: "card" + (get2("pieces", "Classic") === n ? " sel" : ""), onClick: () => set("pieces", n), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: n }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "six", children: ["wK", "wQ", "wR", "wB", "wN", "wP", "bK", "bQ", "bR", "bB", "bN", "bP"].map((c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: piece(c, n), alt: c }, c)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: d }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: get2("pieces", "Classic") === n ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            "Selected ",
+            icon("checkmark", 14)
+          ] }) : "Select" })
+        ] }, n)) }),
+        tab === "Board themes" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "cards", children: Object.entries(THEMES).map(([n, [l, d]]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { className: "card" + (get2("theme", "Classic Wood") === n ? " sel" : ""), onClick: () => set("theme", n), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "mini", children: ["bR", "bN", "bK", "bQ", "bP", "", "bP", "", "", "wP", "", "wP", "wQ", "wK", "wN", "wR"].map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { style: { background: (i + (i >> 2)) % 2 ? d : l }, children: c && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: piece(c), alt: "" }) }, i)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("b", { children: [
+            n,
+            get2("theme", "Classic Wood") === n && icon("checkmark", 14)
+          ] })
+        ] }, n)) }),
+        tab === "Gameplay" && pick("tc", "10+0", "Default time control", ["1+0", "3+2", "5+0", "10+0", "15+10", "30+0", "Unlimited"].map((v) => [v, v])),
+        tab === "Engine" && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          pick("rdepth", "13", "Game review depth", depth),
+          pick("adepth", "13", "Analysis starting depth", depth)
+        ] }),
+        tab === "Sound" && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          tog("sound", "Sound"),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+            "Volume",
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "range", min: 0, max: 1, step: 0.1, value: get2("volume", "0.5"), onChange: (e) => set("volume", e.target.value) })
+          ] })
+        ] }),
+        tab === "Local data" && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "Everything stays in this browser." }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: save, children: "Export my data" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+            "Import a backup (replaces current data)",
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "file", accept: ".json", onChange: async (e) => {
+              try {
+                const d = JSON.parse(await e.target.files[0].text());
+                if (!confirm("Replace all current data?")) return;
+                localStorage.clear();
+                Object.entries(d).forEach(([k, v]) => localStorage.setItem(k, v));
+                location.reload();
+              } catch {
+                alert("That file is not a valid backup.");
+              }
+            } })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => confirm("Delete your profile and all games?") && (localStorage.clear(), location.reload()), children: "Reset everything" })
+        ] })
+      ] })
+    ] });
+  }
+
+  // src/Shell.tsx
+  var import_react7 = __toESM(require_react(), 1);
+  var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+  var NAV = [["Play", [["Home", "home"], ["Play", "sports-mode", "Play bots"], ["Puzzles", "puzzle"]]], ["Analyze", [["Analysis", "binoculars", "Analysis board"], ["Review", "inspection", "Game review"], ["Explorer", "library", "Opening explorer"]]], ["Personal", [["Profile", "businessman"], ["Stats", "bar-chart", "Statistics"], ["History", "clock", "Game history"], ["Achievements", "diploma-1"]]], ["System", [["Settings", "settings"]]]];
+  function Side({ page, go, footer }) {
+    const [small, set] = (0, import_react7.useState)(false);
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("nav", { className: small ? "small" : "", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h1", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("svg", { viewBox: "0 0 32 32", width: "30", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("rect", { width: "32", height: "32", rx: "9", fill: "#2878f0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M16 5l11 11-11 11L5 16z", fill: "#fff" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M16 5l5.5 5.5L16 16l-5.5-5.5zM16 16l5.5 5.5L16 27l-5.5-5.5z", fill: "#35c4e8" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "CHESSTIA" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { type: "checkbox", checked: get2("sound", "on") === "on", onChange: (e) => set("sound", e.target.checked ? "on" : "off") }),
-        "Sound"
+      NAV.map(([g, items]) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: g }),
+        items.map(([id, Icon, label]) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { title: label ?? id, className: page === id ? "on" : "", onClick: () => go(id), children: [
+          icon(Icon, 20),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: label ?? id })
+        ] }, id))
+      ] }, g)),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("footer", { onClick: () => go("Profile"), children: footer }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { title: "Collapse sidebar", onClick: () => set(!small), children: [
+        icon("menu"),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Collapse" })
+      ] })
+    ] });
+  }
+  function Top({ page, go, avatar, history, reset }) {
+    const [menu, set] = (0, import_react7.useState)(""), names2 = NAV.flatMap((g) => g[1].map((x) => x[0])), got = achievements(history).filter((a) => a[1]);
+    const to = (p) => {
+      set("");
+      go(p);
+    }, tog = (m) => set(menu === m ? "" : m);
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h2", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: "CHESSTIA / " }),
+        page
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: save, children: "Export my data" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-        "Import a backup (replaces current data)",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { type: "file", accept: ".json", onChange: async (e) => {
-          try {
-            const d = JSON.parse(await e.target.files[0].text());
-            if (!confirm("Replace all current data?")) return;
-            localStorage.clear();
-            Object.entries(d).forEach(([k, v]) => localStorage.setItem(k, v));
-            location.reload();
-          } catch {
-            alert("That file is not a valid backup.");
-          }
-        } })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: () => confirm("Delete your profile and all games?") && (localStorage.clear(), location.reload()), children: "Reset everything" })
+      menu === "s" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { autoFocus: true, list: "pages", placeholder: "Go to page\u2026", onChange: (e) => {
+        const p = names2.find((n) => n.toLowerCase() === e.target.value.toLowerCase());
+        if (p) to(p);
+      } }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("datalist", { id: "pages", children: names2.map((n) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: n }, n)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { title: "Search pages", onClick: () => tog("s"), children: icon("search") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { title: "Notifications", onClick: () => tog("n"), children: icon("advertising") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { title: "Toggle theme", onClick: () => {
+        localStorage.setItem("mode", document.documentElement.dataset.mode === "dark" ? "light" : "dark");
+        applyMode();
+      }, children: icon("night-landscape") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { title: "Profile menu", onClick: () => tog("p"), children: art(avatar, "av") }),
+      menu === "n" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "drop", children: got.length ? got.map((a) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+        "\u{1F3C6} ",
+        a[0],
+        " unlocked"
+      ] }, a[0])) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "No notifications yet." }) }),
+      menu === "p" && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "drop", children: [
+        [["View / edit profile", "Profile"], ["Statistics", "Stats"], ["Settings", "Settings"]].map(([t, p]) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { onClick: () => to(p), children: t }, t)),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { onClick: reset, children: "Reset profile" })
+      ] })
     ] });
   }
 
   // src/App.tsx
-  var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+  var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+  applyMode();
   function useStored(key, init) {
-    const [v, set] = (0, import_react4.useState)(() => {
+    const [v, set] = (0, import_react8.useState)(() => {
       try {
         return JSON.parse(localStorage.getItem(key)) ?? init;
       } catch {
         return init;
       }
     });
-    (0, import_react4.useEffect)(() => {
+    (0, import_react8.useEffect)(() => {
       localStorage.setItem(key, JSON.stringify(v));
     }, [key, v]);
     return [v, set];
@@ -14663,7 +15056,6 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
   var names = new Intl.DisplayNames(["en"], { type: "region" });
   var AZ = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
   var countries = AZ.flatMap((a) => AZ.map((b) => a + b)).filter((c) => !/EU|EZ|UN|XA|XB|ZZ|QO/.test(c) && names.of(c) !== c && new Intl.Locale("und-" + c).region === c).sort((a, b) => names.of(a).localeCompare(names.of(b)));
-  var TCS = ["1+0", "2+1", "3+0", "3+2", "5+0", "5+3", "10+0", "10+5", "15+10", "30+0", "Unlimited"];
   var CATS = ["Bullet", "Blitz", "Rapid", "Classical"];
   var catOf = (tc) => {
     const m = parseInt(tc);
@@ -14671,42 +15063,42 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
   };
   var clock = (ms) => `${Math.floor(ms / 6e4)}:${String(Math.floor(ms / 1e3) % 60).padStart(2, "0")}`;
   function Name({ p, rating }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "name", children: [
-      p.avatar.startsWith("data:") ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: p.avatar, alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { children: p.avatar }),
-      p.title && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { className: "title", children: p.title }),
-      p.flair,
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "name", children: [
+      art(p.avatar),
+      p.title && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { className: "title", children: p.title }),
+      art(p.flair, "flair"),
       " ",
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: p.name }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: p.name }),
       " (",
       rating,
       ") ",
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "fi fi-" + p.country.toLowerCase() })
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "fi fi-" + p.country.toLowerCase() })
     ] });
   }
   function ProfileForm({ init, save }) {
-    const [p, set] = (0, import_react4.useState)(init), [q, setQ] = (0, import_react4.useState)("");
-    const pick = (k, label, opts, show = (o) => o || "None") => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+    const [p, set] = (0, import_react8.useState)(init), [q, setQ] = (0, import_react8.useState)("");
+    const pick = (k, label, opts, show = (o) => o || "None") => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { children: [
       label,
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("select", { value: p[k], onChange: (e) => set({ ...p, [k]: e.target.value }), children: opts.map((o) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: o, children: show(o) }, o)) })
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: p[k], onChange: (e) => set({ ...p, [k]: e.target.value }), children: opts.map((o) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: o, children: show(o) }, o)) })
     ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "panel form", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: "Your chess identity" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Name, { p, rating: 1200 }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "panel form", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { children: "Your chess identity" }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Name, { p, rating: 1200 }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { children: [
         "Username",
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { value: p.name, maxLength: 24, onChange: (e) => set({ ...p, name: e.target.value }) })
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: p.name, maxLength: 24, onChange: (e) => set({ ...p, name: e.target.value }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { children: [
         "Search country",
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { value: q, onChange: (e) => setQ(e.target.value) })
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: q, onChange: (e) => setQ(e.target.value) })
       ] }),
       pick("country", "Country", countries.filter((c) => c === p.country || names.of(c).toLowerCase().includes(q.toLowerCase())), (c) => names.of(c)),
       pick("title", "Title (cosmetic)", ["", "GM", "IM", "FM", "CM", "WGM", "WIM", "WFM", "WCM"]),
       pick("flair", "Flair", ["", "\u265F", "\u265B", "\u265E", "\u265C", "\u265D", "\u2694", "\u{1F9E0}", "\u{1F3C6}", "\u{1F48E}", "\u2B50", "\u{1F525}", "\u{1F451}", "\u{1F3AF}"]),
-      pick("avatar", "Avatar", [.../* @__PURE__ */ new Set(["\u2659", "\u2658", "\u2654", "\u{1F981}", "\u{1F98A}", "\u{1F916}", p.avatar])], (o) => o.startsWith("data:") ? "Your image" : o),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+      pick("avatar", "Avatar", [.../* @__PURE__ */ new Set(["\u2659", "\u2658", "\u2654", "\u{1F981}", "\u{1F98A}", "\u{1F916}", p.avatar])], (o) => ({ "\u2659": "Businessman", "\u2658": "Businesswoman", "\u2654": "Manager" })[o] ?? (o.startsWith("data:") ? "Your image" : o)),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { children: [
         "Upload avatar",
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "file", accept: "image/*", onChange: (e) => {
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { type: "file", accept: "image/*", onChange: (e) => {
           const f = e.target.files[0];
           if (!f) return;
           createImageBitmap(f).then((b) => {
@@ -14718,25 +15110,24 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
           });
         } })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "go", disabled: !p.name.trim(), onClick: () => save(p), children: "Save profile" })
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "go", disabled: !p.name.trim(), onClick: () => save(p), children: "Save profile" })
     ] });
   }
-  var botName = () => ["Jimmy", "Sofia", "Marco", "Luna", "Oscar", "Nina", "Leo", "Priya", "Hugo", "Mia", "Kenji", "Olga", "Bruno", "Zoe"][Math.floor(Math.random() * 14)] + " Bot";
   function App() {
     const [profile, setProfile] = useStored("profile", null);
     const [history, setHistory] = useStored("history", []);
     const [game, setGame] = useStored("game", null);
-    const [page, setPage] = (0, import_react4.useState)("Home"), [review, setReview] = (0, import_react4.useState)(null), [filter, setFilter] = (0, import_react4.useState)("All");
-    const [cfg, setCfg] = (0, import_react4.useState)({ name: botName(), elo: 900, style: "Balanced", color: "random", tc: "10+0", rated: true });
-    const [ply, setPly] = (0, import_react4.useState)(null), [sel, setSel] = (0, import_react4.useState)(null), [promo, setPromo] = (0, import_react4.useState)(null), [flip, setFlip] = (0, import_react4.useState)(false), [msg, setMsg] = (0, import_react4.useState)("");
-    const engine = (0, import_react4.useRef)(null);
+    const [page, setPage] = (0, import_react8.useState)("Home"), [review, setReview] = (0, import_react8.useState)(null), [filter, setFilter] = (0, import_react8.useState)("All");
+    const [cfg, setCfg] = (0, import_react8.useState)({ name: CARDS[2].name, elo: CARDS[2].elo, style: CARDS[2].style, color: "random", tc: get2("tc", "10+0"), rated: true });
+    const [ply, setPly] = (0, import_react8.useState)(null), [sel, setSel] = (0, import_react8.useState)(null), [promo, setPromo] = (0, import_react8.useState)(null), [flip, setFlip] = (0, import_react8.useState)(false), [msg, setMsg] = (0, import_react8.useState)("");
+    const engine = (0, import_react8.useRef)(null);
     engine.current ??= new Engine();
     const chess = replay(game?.moves ?? []), myTurn = !!game && chess.turn() === game.color;
     const rating = (cat) => {
       const h = history.find((r) => r.rated && r.cat === cat);
       return h ? h.before + h.delta : 1200;
     };
-    (0, import_react4.useEffect)(() => {
+    (0, import_react8.useEffect)(() => {
       if (game?.moves.length) beep(game.moves.at(-1));
     }, [game?.moves.length]);
     function finish(score, reason, g = game) {
@@ -14749,22 +15140,22 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
       setReview(rec);
       setPage("Review");
     }
-    (0, import_react4.useEffect)(() => {
+    (0, import_react8.useEffect)(() => {
       if (!game) return;
       if (chess.isCheckmate()) return finish(myTurn ? 0 : 1, "checkmate");
       if (chess.isDraw()) return finish(0.5, chess.isStalemate() ? "stalemate" : chess.isThreefoldRepetition() ? "repetition" : chess.isInsufficientMaterial() ? "insufficient material" : "fifty-move rule");
       if (myTurn) return;
-      let live = true;
+      let live2 = true;
       botMove(engine.current, chess.fen(), game.elo, game.style).then((m) => {
-        if (!live) return;
+        if (!live2) return;
         const c = replay(game.moves), san = c.move(uci(m)).san;
         setGame((g) => g && { ...g, moves: [...g.moves, san] });
       }).catch((e) => setMsg(e.message));
       return () => {
-        live = false;
+        live2 = false;
       };
     }, [game?.id, game?.moves.length]);
-    (0, import_react4.useEffect)(() => {
+    (0, import_react8.useEffect)(() => {
       if (!game || game.tc === "Unlimited") return;
       let last2 = Date.now();
       const t = setInterval(() => {
@@ -14778,16 +15169,16 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
       }, 200);
       return () => clearInterval(t);
     }, [game?.id]);
-    (0, import_react4.useEffect)(() => {
+    (0, import_react8.useEffect)(() => {
       if (game && game.tc !== "Unlimited" && game[chess.turn()] <= 0) {
         const lone = chess.board().flat().filter((x) => x && x.color !== chess.turn()).length === 1;
         finish(lone ? 0.5 : myTurn ? 0 : 1, "timeout");
       }
     }, [game?.w, game?.b]);
-    if (!profile) return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ProfileForm, { init: { name: "", country: "IT", title: "", flair: "", avatar: "\u2658" }, save: setProfile });
+    const live = get2("live", "off") === "on", [, bump] = (0, import_react8.useState)(0), grades = useLive(engine.current, game?.moves, live);
+    if (!profile) return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ProfileForm, { init: { name: "", country: "IT", title: "", flair: "", avatar: "\u2658" }, save: setProfile });
     function start() {
       const ms = (parseInt(cfg.tc) || 0) * 6e4, color = cfg.color === "random" ? Math.random() < 0.5 ? "w" : "b" : cfg.color;
-      setCfg({ ...cfg, name: botName() });
       setGame({ name: cfg.name, id: Date.now(), moves: [], color, elo: cfg.elo, style: cfg.style, tc: cfg.tc, rated: cfg.rated, w: ms, b: ms });
       setPly(null);
       setFlip(false);
@@ -14810,160 +15201,177 @@ A10 English Opening:c4`.split("\n").map((l) => l.split(":"));
     }
     const shown = replay(game?.moves.slice(0, ply ?? void 0) ?? []), last = shown.history({ verbose: true }).at(-1);
     const marks = {};
-    if (last) marks[last.from] = marks[last.to] = { background: "#f3ec8a" };
+    if (last && get2("last", "on") === "on") marks[last.from] = marks[last.to] = { backgroundColor: "#f3ec8a" };
     if (shown.inCheck()) shown.board().flat().forEach((p) => {
-      if (p?.type === "k" && p.color === shown.turn()) marks[p.square] = { background: "#e5534b" };
+      if (p?.type === "k" && p.color === shown.turn()) marks[p.square] = { backgroundColor: "#e5534b" };
     });
     if (sel) {
-      marks[sel] = { background: "#f3ec8a" };
-      chess.moves({ square: sel, verbose: true }).forEach((m) => marks[m.to] = { ...marks[m.to], boxShadow: "inset 0 0 0 5px #81b64c" });
+      marks[sel] = { backgroundColor: "#f3ec8a" };
+      get2("legal", "on") === "on" && chess.moves({ square: sel, verbose: true }).forEach((m) => marks[m.to] = { ...marks[m.to], boxShadow: "inset 0 0 0 5px #81b64c" });
     }
-    const bottom = game ? flip ? game.color === "w" ? "b" : "w" : game.color : "w";
+    const hist = shown.history({ verbose: true }), me = game?.color === "b" ? 1 : 0;
+    let gi = hist.length - 1;
+    if (gi % 2 !== me) gi--;
+    const mv = hist[gi], lg = live && mv && grades[gi]?.san === mv.san ? grades[gi] : null;
+    if (lg && (mv === hist.at(-1) || hist.at(-1).to !== mv.to)) marks[mv.to] = { ...marks[mv.to], backgroundImage: `url(icons/${ICON[lg.label]}.svg)`, backgroundRepeat: "no-repeat", backgroundPosition: "top right", backgroundSize: "34%" };
+    const bottom = game ? flip !== (get2("orient", "") === "flip") ? game.color === "w" ? "b" : "w" : game.color : "w";
     const player = (s) => {
-      const taken = shown.history({ verbose: true }).filter((m) => m.captured && m.color === s).map((m) => ({ p: "\u265F", n: "\u265E", b: "\u265D", r: "\u265C", q: "\u265B" })[m.captured]).join("");
-      return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "bar", children: [
-        s !== (game?.color ?? "w") ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "name", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { children: "\u{1F916}" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: game ? game.name ?? "Jimmy Bot" : cfg.name }),
+      const taken = shown.history({ verbose: true }).filter((m) => m.captured && m.color === s).map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("img", { alt: m.captured, src: piece((s === "w" ? "b" : "w") + m.captured.toUpperCase()) }, i));
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "bar", children: [
+        s !== (game?.color ?? "w") ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "name", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("i", { children: "\u{1F916}" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: game ? game.name ?? "Jimmy Bot" : cfg.name }),
           " (",
           game ? game.elo : cfg.elo,
           ")"
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Name, { p: profile, rating: rating(catOf(game?.tc ?? cfg.tc)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: taken }),
-        game && game.tc !== "Unlimited" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("time", { children: clock(game[s]) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Name, { p: profile, rating: rating(catOf(game?.tc ?? cfg.tc)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { children: taken }),
+        game && game.tc !== "Unlimited" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("time", { className: (chess.turn() === s ? "on " : "") + (game[s] < 1e4 ? "critical" : game[s] < 3e4 ? "low" : ""), children: clock(game[s]) })
       ] });
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "app", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("nav", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h1", { children: "\u265E DATAGON" }),
-        ["Home", "Play", "Analysis", "Puzzles", "History", "Stats", "Achievements", "Profile", "Settings"].map((n) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: page === n ? "on" : "", onClick: () => setPage(n), children: n }, n))
-      ] }),
-      page === "Home" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Home, { h: history, name: profile.name, go: setPage, resume: !!game }),
-      page === "Stats" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Stats, { h: history }),
-      page === "Achievements" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Achievements, { h: history }),
-      page === "Analysis" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Analysis, { engine: engine.current }),
-      page === "Puzzles" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Puzzles, {}),
-      page === "Settings" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Settings, {}),
-      page === "Profile" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ProfileForm, { init: profile, save: (p) => {
-        setProfile(p);
-        setPage("Play");
-      } }),
-      page === "Review" && review && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Review, { rec: review, engine: engine.current, onAccuracy: (acc) => setHistory((h) => h.map((r) => r.id === review.id ? { ...r, acc } : r)) }, review.id),
-      page === "Play" && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("main", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "board", children: [
-          player(bottom === "w" ? "b" : "w"),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-            Chessboard,
-            {
-              position: shown.fen(),
-              boardOrientation: bottom === "w" ? "white" : "black",
-              onPieceDrop: (f, t) => move(f, t),
-              onPromotionCheck: () => false,
-              onSquareClick: (s) => {
-                if (sel && move(sel, s)) return;
-                setSel(chess.get(s)?.color === game?.color && myTurn ? s : null);
-              },
-              customSquareStyles: marks,
-              ...theme()
-            }
-          ),
-          player(bottom)
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "app", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Side, { page, go: (n) => {
+        if (n === "Review") {
+          const r = review ?? history[0];
+          if (!r) return alert("Play a game first. Its review will appear here.");
+          setReview(r);
+        }
+        setPage(n);
+      }, footer: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Name, { p: profile, rating: rating("Rapid") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "content", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Top, { page, go: setPage, avatar: profile.avatar, history, reset: () => confirm("Delete your profile and all games to start over?") && (localStorage.clear(), location.reload()) }),
+        page === "Home" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Home, { h: history, name: profile.name, go: setPage, resume: !!game }),
+        page === "Stats" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Stats, { h: history }),
+        page === "Achievements" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Achievements, { h: history }),
+        page === "Analysis" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Analysis, { engine: engine.current }),
+        page === "Puzzles" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Puzzles, {}),
+        page === "Settings" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Settings, { go: setPage }),
+        page === "Profile" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Profile, { p: profile, h: history, name: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Name, { p: profile, rating: rating("Rapid") }), edit: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ProfileForm, { init: profile, save: (p) => {
+          setProfile(p);
+          setPage("Home");
+        } }) }),
+        page === "Explorer" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Explorer, { h: history }),
+        page === "Review" && review && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Review, { rec: review, engine: engine.current, onAccuracy: (acc) => setHistory((h) => h.map((r) => r.id === review.id ? { ...r, acc } : r)) }, review.id),
+        page === "Play" && !game && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Bots, { cfg, set: setCfg, start }),
+        page === "Play" && game && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("main", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "board", children: [
+            player(bottom === "w" ? "b" : "w"),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              Chessboard,
+              {
+                position: shown.fen(),
+                boardOrientation: bottom === "w" ? "white" : "black",
+                onPieceDrop: (f, t) => move(f, t),
+                onPromotionCheck: () => false,
+                onSquareClick: (s) => {
+                  if (sel && move(sel, s)) return;
+                  setSel(chess.get(s)?.color === game?.color && myTurn ? s : null);
+                },
+                customSquareStyles: marks,
+                ...theme()
+              }
+            ),
+            player(bottom),
+            game && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Tools, { flip: () => setFlip(!flip), go: setPage, resign: () => confirm("Resign this game?") && finish(0, "resignation"), fresh: () => {
+              if (confirm("Resign and start a new game?")) {
+                finish(0, "resignation");
+                setPage("Play");
+              }
+            } })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("aside", { className: "panel", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: msg || (myTurn ? "Your move" : "Bot is thinking\u2026") }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { children: opening(game.moves) }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: live ? "on" : "", onClick: () => {
+              localStorage.setItem("live", live ? "off" : "on");
+              bump((n) => n + 1);
+            }, children: [
+              "Live move review: ",
+              live ? "on" : "off"
+            ] }),
+            lg && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { children: [
+              icon(ICON[lg.label], 22),
+              " ",
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("b", { style: { color: COL[lg.label] }, children: [
+                lg.san,
+                ": ",
+                lg.label
+              ] })
+            ] }),
+            promo && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "row", children: [
+              "Promote to ",
+              ["q", "r", "b", "n"].map((p) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => move(promo[0], promo[1], p), children: p.toUpperCase() }, p))
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("details", { open: innerWidth > 900, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("summary", { children: "Moves" }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ol", { className: "moves", children: game.moves.map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: (ply ?? game.moves.length) === i + 1 ? "on" : "", onClick: () => setPly(i + 1 === game.moves.length ? null : i + 1), children: [
+                i % 2 ? "" : `${i / 2 + 1}. `,
+                m,
+                " ",
+                i % 2 === me && grades[i]?.san === m && icon(ICON[grades[i].label], 18)
+              ] }) }, i)) })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "row", children: [["previous", 0], ["left", Math.max(0, (ply ?? game.moves.length) - 1)], ["right", Math.min(game.moves.length, (ply ?? game.moves.length) + 1)], ["next", game.moves.length]].map(([l, n]) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => setPly(n === game.moves.length ? null : n), children: icon(l) }, l)) }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => setFlip(!flip), children: "Flip board" }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { disabled: !myTurn, onClick: () => engine.current.search(chess.fen(), { depth: 12 }).then((r) => Math.abs(r.lines[0].cp) < 40 && game.moves.length > 30 ? finish(0.5, "agreement") : setMsg("Draw declined")), children: "Offer draw" }),
+              !game.rated && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { disabled: !myTurn || game.moves.length < 2, onClick: () => {
+                setGame({ ...game, moves: game.moves.slice(0, -2) });
+                setPly(null);
+              }, children: "Take back" }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => confirm("Resign this game?") && finish(0, "resignation"), children: "Resign" }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => navigator.clipboard.writeText(chess.pgn()), children: "Copy PGN" }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => navigator.clipboard.writeText(chess.fen()), children: "Copy FEN" })
+            ] })
+          ] }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("aside", { className: "panel", children: !game ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: "Play computer" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
-            "Bot rating: about ",
-            cfg.elo,
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "range", min: 100, max: 2500, step: 50, value: cfg.elo, onChange: (e) => setCfg({ ...cfg, elo: +e.target.value }) })
+        page === "History" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "panel wide", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { children: "Game history" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "row", children: ["All", "Wins", "Losses", "Draws", ...CATS].map((f) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: filter === f ? "on" : "", onClick: () => setFilter(f), children: f }, f)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { children: [
+            history.length,
+            " games: ",
+            history.filter((r) => r.score === 1).length,
+            " wins, ",
+            history.filter((r) => r.score === 0.5).length,
+            " draws, ",
+            history.filter((r) => !r.score).length,
+            " losses"
           ] }),
-          [["style", "Personality", Object.keys(STYLES)], ["color", "Your color", ["random", "w", "b"]], ["tc", "Time control", TCS]].map(([k, l, o]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
-            l,
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("select", { value: cfg[k], onChange: (e) => setCfg({ ...cfg, [k]: e.target.value }), children: o.map((v) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: v, children: v === "w" ? "White" : v === "b" ? "Black" : v }, v)) })
-          ] }, k)),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("small", { children: [
-            STYLES[cfg.style],
-            ". Ratings are approximate difficulty levels."
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: "row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "checkbox", checked: cfg.rated, onChange: (e) => setCfg({ ...cfg, rated: e.target.checked }) }),
-            "Rated (unlimited games are casual)"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "go", onClick: start, children: "Start game" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "grid", children: CATS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
-            c,
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: rating(c) })
-          ] }, c)) })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: msg || (myTurn ? "Your move" : "Bot is thinking\u2026") }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: opening(game.moves) }),
-          promo && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "row", children: [
-            "Promote to ",
-            ["q", "r", "b", "n"].map((p) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => move(promo[0], promo[1], p), children: p.toUpperCase() }, p))
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ol", { className: "moves", children: game.moves.map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { className: (ply ?? game.moves.length) === i + 1 ? "on" : "", onClick: () => setPly(i + 1 === game.moves.length ? null : i + 1), children: [
-            i % 2 ? "" : `${i / 2 + 1}. `,
-            m
-          ] }) }, i)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "row", children: [["\u23EE", 0], ["\u25C0", Math.max(0, (ply ?? game.moves.length) - 1)], ["\u25B6", Math.min(game.moves.length, (ply ?? game.moves.length) + 1)], ["\u23ED", game.moves.length]].map(([l, n]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => setPly(n === game.moves.length ? null : n), children: l }, l)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => setFlip(!flip), children: "Flip board" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { disabled: !myTurn, onClick: () => engine.current.search(chess.fen(), { depth: 12 }).then((r) => Math.abs(r.lines[0].cp) < 40 && game.moves.length > 30 ? finish(0.5, "agreement") : setMsg("Draw declined")), children: "Offer draw" }),
-            !game.rated && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { disabled: !myTurn || game.moves.length < 2, onClick: () => {
-              setGame({ ...game, moves: game.moves.slice(0, -2) });
-              setPly(null);
-            }, children: "Take back" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => confirm("Resign this game?") && finish(0, "resignation"), children: "Resign" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => navigator.clipboard.writeText(chess.pgn()), children: "Copy PGN" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => navigator.clipboard.writeText(chess.fen()), children: "Copy FEN" })
-          ] })
-        ] }) })
-      ] }),
-      page === "History" && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "panel wide", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: "Game history" }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "row", children: ["All", "Wins", "Losses", "Draws", ...CATS].map((f) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: filter === f ? "on" : "", onClick: () => setFilter(f), children: f }, f)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { children: [
-          history.length,
-          " games: ",
-          history.filter((r) => r.score === 1).length,
-          " wins, ",
-          history.filter((r) => r.score === 0.5).length,
-          " draws, ",
-          history.filter((r) => !r.score).length,
-          " losses"
-        ] }),
-        history.filter((r) => filter === "All" || r.cat === filter || ["Losses", "Draws", "Wins"][r.score * 2] === filter).map((r) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "row item", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
-            new Date(r.id).toLocaleDateString(),
-            " \xB7 ",
-            ["Loss", "Draw", "Win"][r.score * 2],
-            " vs ",
-            r.opp,
-            " (",
-            r.elo,
-            ") as ",
-            r.color === "w" ? "White" : "Black",
-            ", ",
-            r.tc,
-            ", ",
-            r.before,
-            " ",
-            r.delta >= 0 ? "+" : "",
-            r.delta,
-            r.acc != null && `, ${r.acc}% accuracy`,
-            " ",
-            opening(r.moves)
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => {
-            setReview(r);
-            setPage("Review");
-          }, children: "Review" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => navigator.clipboard.writeText(replay(r.moves).pgn()), children: "Copy PGN" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => confirm("Delete this game? Ratings are recalculated from the latest remaining game.") && setHistory((h) => h.filter((x) => x.id !== r.id)), children: "Delete" })
-        ] }, r.id))
+          history.filter((r) => filter === "All" || r.cat === filter || ["Losses", "Draws", "Wins"][r.score * 2] === filter).map((r) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "row item", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
+              new Date(r.id).toLocaleDateString(),
+              " \xB7 ",
+              ["Loss", "Draw", "Win"][r.score * 2],
+              " vs ",
+              r.opp,
+              " (",
+              r.elo,
+              ") as ",
+              r.color === "w" ? "White" : "Black",
+              ", ",
+              r.tc,
+              ", ",
+              r.before,
+              " ",
+              r.delta >= 0 ? "+" : "",
+              r.delta,
+              r.acc != null && `, ${r.acc}% accuracy`,
+              " ",
+              opening(r.moves)
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => {
+              setReview(r);
+              setPage("Review");
+            }, children: "Review" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => navigator.clipboard.writeText(replay(r.moves).pgn()), children: "Copy PGN" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => confirm("Delete this game? Ratings are recalculated from the latest remaining game.") && setHistory((h) => h.filter((x) => x.id !== r.id)), children: "Delete" })
+          ] }, r.id))
+        ] })
       ] })
     ] });
   }
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime4.jsx)(App, {}));
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime6.jsx)(App, {}));
 })();
 /*! Bundled license information:
 
