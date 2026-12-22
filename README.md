@@ -1,7 +1,7 @@
 # DATAGON-Digital-Architecture-for-Tactics-Algorithms-Games-Optimization-Notation-
 A clean, technical identity that communicates chess, competition and engine-powered analysis.
 
-#Features
+# Features
 
 Play Chess — Enjoy chess through a simple, intuitive interface.
 
@@ -12,11 +12,11 @@ User Profiles — Create your own profile and customize your identity.
 Game Analysis — Explore positions and evaluate your games.
 
 
-#Our Mission
+# Our Mission
 
 Make chess accessible to everyone. DATAGON focuses on simplicity, performance, and the enjoyment of the game without unnecessary complexity.
 
-#Technology
+# Technology
 
 Stockfish Chess Engine
 
