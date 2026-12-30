@@ -1,5 +1,6 @@
 # Chesstia 
-<img width="1344" height="756" alt="chesstialogo" src="https://github.com/user-attachments/assets/7a57df0e-e7d7-413a-86ad-0fe21c108dcc" />
+<img width="2079" height="756" alt="ChessTia Modern King Logo" src="https://github.com/user-attachments/assets/c3653c20-b76d-4da7-95d5-9e6a5b4a066a" />
+
 A clean, technical identity that communicates chess, competition and engine-powered analysis.
 
 # Features
