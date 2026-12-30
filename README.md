@@ -14,6 +14,10 @@ Game Analysis — Explore positions and evaluate your games.
 
 Clean Interface - Analyze every move with clarity
 
+# Official Website
+Chesstia is now available at the Paperwise website for free
+Visit: https://www.paperwise.study/chesstia
+
 
 # Our Mission
 
